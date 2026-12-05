@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ComponentProps } from "react";
-import { Download, Loader2, Maximize, Minimize } from "lucide-react";
+import { Maximize, Minimize } from "lucide-react";
 
 type VideoProps = ComponentProps<"video">;
 
@@ -8,29 +8,7 @@ type WatermarkedVideoPlayerProps = {
   fit?: "contain" | "cover";
   showWatermark?: boolean;
   showFullscreenButton?: boolean;
-  showDownloadButton?: boolean;
-  downloadName?: string;
 } & Omit<VideoProps, "className" | "controlsList" | "disablePictureInPicture" | "onContextMenu">;
-
-function fileNameFromUrl(url: string): string {
-  try {
-    const path = new URL(url, window.location.origin).pathname;
-    const base = path.split("/").pop() ?? "";
-    const clean = base.replace(/[^a-zA-Z0-9._-]+/g, "-").replace(/^-+|-+$/g, "");
-    return clean || "video.mp4";
-  } catch {
-    return "video.mp4";
-  }
-}
-
-function resolveDownloadName(src: string, downloadName?: string): string {
-  const fallback = fileNameFromUrl(src);
-  if (!downloadName) return fallback;
-  const clean = downloadName.replace(/[^a-zA-Z0-9._-]+/g, "-").replace(/^-+|-+$/g, "") || "video";
-  // Keep the real container extension so players recognise the file.
-  const ext = fallback.includes(".") ? fallback.slice(fallback.lastIndexOf(".")) : ".mp4";
-  return clean.toLowerCase().endsWith(ext.toLowerCase()) ? clean : `${clean}${ext}`;
-}
 
 // NOTE ON PROTECTION LIMITS:
 // The protections below (controlsList="nodownload", disablePictureInPicture, and a
@@ -93,15 +71,12 @@ export function WatermarkedVideoPlayer({
   fit = "contain",
   showWatermark = true,
   showFullscreenButton = true,
-  showDownloadButton = false,
-  downloadName,
   src,
   ...videoProps
 }: WatermarkedVideoPlayerProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const [isDownloading, setIsDownloading] = useState(false);
 
   useEffect(() => {
     const onFullscreenChange = () => {
@@ -130,34 +105,6 @@ export function WatermarkedVideoPlayer({
       exitFullscreen();
     } else {
       enterFullscreen(wrapper);
-    }
-  };
-
-  // Saves the ORIGINAL file bytes — same resolution, bitrate, and size as the
-  // uploaded asset. The blob is fetched, wrapped in an object URL, and handed to
-  // an <a download> so cross-origin Blob storage still downloads instead of
-  // just navigating to the video.
-  const downloadVideo = async () => {
-    if (!src || typeof src !== "string" || isDownloading) return;
-    setIsDownloading(true);
-    try {
-      const res = await fetch(src);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const blob = await res.blob();
-      const objectUrl = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = objectUrl;
-      a.download = resolveDownloadName(src, downloadName);
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(objectUrl);
-    } catch {
-      // CORS or network failure — fall back to opening the file in a new tab so
-      // the user can still save it from the browser.
-      window.open(src, "_blank", "noopener");
-    } finally {
-      setIsDownloading(false);
     }
   };
 
@@ -191,26 +138,6 @@ export function WatermarkedVideoPlayer({
             </span>
           </span>
         </span>
-      )}
-      {showDownloadButton && typeof src === "string" && src.length > 0 && (
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            e.preventDefault();
-            void downloadVideo();
-          }}
-          disabled={isDownloading}
-          aria-label="Download video"
-          title="Download video"
-          className="absolute bottom-3 left-3 z-10 flex h-9 w-9 items-center justify-center rounded-full glass text-foreground ring-1 ring-border opacity-0 transition-opacity duration-200 group-hover:opacity-100 focus-visible:opacity-100 max-sm:opacity-100 disabled:opacity-60"
-        >
-          {isDownloading ? (
-            <Loader2 className="h-4 w-4 animate-spin" />
-          ) : (
-            <Download className="h-4 w-4" />
-          )}
-        </button>
       )}
       {showFullscreenButton && (
         <button
