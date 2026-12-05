@@ -212,6 +212,8 @@ function ProductDetail() {
                     src={l.video}
                     controls
                     playsInline
+                    showDownloadButton
+                    downloadName={`${l.slug ?? l.id}-video`}
                     className="h-full w-full"
                   />
                 ) : (

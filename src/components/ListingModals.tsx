@@ -39,6 +39,7 @@ export function VideoLightbox({ url, onClose }: { url: string | null; onClose: (
             controls
             autoPlay
             playsInline
+            showDownloadButton
             className="aspect-video w-full rounded-lg bg-black"
           />
         ) : (
@@ -131,6 +132,8 @@ function DetailContent({ listing, onPlay }: { listing: Listing; onPlay: (l: List
                 src={l.video}
                 controls
                 playsInline
+                showDownloadButton
+                downloadName={`${l.slug ?? l.id}-video`}
                 className="h-full w-full"
               />
             ) : (

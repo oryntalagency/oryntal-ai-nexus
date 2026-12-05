@@ -1,0 +1,55 @@
+[
+  {
+    "title": "QR2Review",
+    "field": "video",
+    "url": "https://a8kqo8xz6ms5cz89.public.blob.vercel-storage.com/uploads/videos/QR2Review-ce8af485.webm",
+    "file": "QR2Review-video.webm",
+    "bytes": 1442538,
+    "status": "downloaded"
+  },
+  {
+    "title": "Oryntal Estate : CRM",
+    "field": "video",
+    "url": "https://a8kqo8xz6ms5cz89.public.blob.vercel-storage.com/uploads/videos/Screen-Recording-2026-08-24-154254-88d89726.webm",
+    "file": "Oryntal-Estate-CRM-video.webm",
+    "bytes": 1974860,
+    "status": "downloaded"
+  },
+  {
+    "title": "AI Voice Receptionist : Retell AI",
+    "field": "loom_url",
+    "url": "https://www.loom.com/share/11311444fd50496ea85bbb4b08661290",
+    "file": null,
+    "status": "skipped-loom"
+  },
+  {
+    "title": "RAG-Powered Real Estate 7 Times Follow-Up Multi Agent",
+    "field": "video",
+    "url": "https://a8kqo8xz6ms5cz89.public.blob.vercel-storage.com/uploads/videos/Follow-Up-Real-Estate-7-times-b321cf7c.mp4",
+    "file": "RAG-Powered-Real-Estate-7-Times-Follow-Up-Multi-Agent-video.mp4",
+    "bytes": 3555170,
+    "status": "downloaded"
+  },
+  {
+    "title": "RAG-Powered Real Estate 7 Times Follow-Up Multi Agent",
+    "field": "loom_url",
+    "url": "https://www.loom.com/share/d9159bc6ace0446688fab1e499fef561",
+    "file": null,
+    "status": "skipped-loom"
+  },
+  {
+    "title": "AI WhatsApp Multi-Agents for Clinics",
+    "field": "video",
+    "url": "https://a8kqo8xz6ms5cz89.public.blob.vercel-storage.com/uploads/videos/WhatsApp-Video-2026-10-01-at-23.24.23-80cd20e3.mp4",
+    "file": "AI-WhatsApp-Multi-Agents-for-Clinics-video.mp4",
+    "bytes": 3041766,
+    "status": "downloaded"
+  },
+  {
+    "title": "AI WhatsApp Multi-Agents for Clinics",
+    "field": "loom_url",
+    "url": "https://www.loom.com/share/af84987b0c21478a836b2730d247b5aa",
+    "file": null,
+    "status": "skipped-loom"
+  }
+]
